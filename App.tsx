@@ -6,6 +6,7 @@ import { EvaluationDisplay } from './components/EvaluationDisplay';
 import { generateEvaluationCriteria, evaluateLandParcel } from './services/geminiService';
 import type { Evaluation, Location } from './types';
 import Map from './components/Map';
+import { DataSources } from './components/DataSources';
 
 const App: React.FC = () => {
   const [criteria, setCriteria] = useState<string[]>([]);
@@ -92,7 +93,8 @@ const App: React.FC = () => {
             <EvaluationDisplay evaluation={evaluation} isEvaluating={isEvaluating} />
           </div>
         </main>
-        <footer className="w-full max-w-7xl mx-auto text-center text-gray-500 mt-12 pb-4">
+        <DataSources />
+        <footer className="w-full max-w-7xl mx-auto text-center text-gray-500 mt-8 pb-4">
           <p>&copy; {new Date().getFullYear()} Manitoba Cottage Lot Evaluator. AI-powered insights for your dream property.</p>
         </footer>
       </div>
